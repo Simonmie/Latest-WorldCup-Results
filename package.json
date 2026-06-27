@@ -1,0 +1,109 @@
+{
+  "name": "world-cup-live-vscode",
+  "displayName": "World Cup Live",
+  "version": "0.0.1",
+  "description": "在 VS Code 状态栏和侧边栏显示世界杯最新比分与比赛动态。",
+  "publisher": "your-publisher-id",
+  "main": "./dist/extension.js",
+  "engines": {
+    "vscode": "^1.125.0"
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Simonmie/Latest-WorldCup-Results.git"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:worldCupLive.refresh",
+    "onView:worldCupLive.sidebar"
+  ],
+  "keywords": [
+    "world cup",
+    "football",
+    "scores",
+    "sports"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Simonmie/Latest-WorldCup-Results/issues"
+  },
+  "homepage": "https://github.com/Simonmie/Latest-WorldCup-Results#readme",
+  "files": [
+    "dist/**",
+    "resources/**",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "worldCupLive.refresh",
+        "title": "世界杯: 刷新比赛动态"
+      },
+      {
+        "command": "worldCupLive.focusSidebar",
+        "title": "世界杯: 打开侧边栏"
+      },
+      {
+        "command": "worldCupLive.openApiDocs",
+        "title": "世界杯: 打开接口文档"
+      }
+    ],
+    "configuration": {
+      "title": "World Cup Live",
+      "properties": {
+        "worldCupLive.refreshIntervalSeconds": {
+          "type": "number",
+          "default": 60,
+          "minimum": 30,
+          "description": "自动刷新比赛数据的时间间隔，单位为秒。"
+        },
+        "worldCupLive.language": {
+          "type": "string",
+          "default": "en",
+          "enum": [
+            "en",
+            "fa"
+          ],
+          "description": "接口返回名称的展示语言。建议保持 en 以获得更稳定的队名显示。"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "worldCupLiveContainer",
+          "title": "世界杯",
+          "icon": "resources/worldcup.svg"
+        }
+      ]
+    },
+    "views": {
+      "worldCupLiveContainer": [
+        {
+          "type": "webview",
+          "id": "worldCupLive.sidebar",
+          "name": "比赛动态"
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.1",
+    "@types/vscode": "^1.125.0",
+    "@vscode/vsce": "^3.9.2",
+    "typescript": "^6.0.3"
+  }
+}
